@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; line-height: 1.6;}
+        nav { margin-bottom: 20px;}
+        nav a { margin-right: 15px; text-decoration: none; color: #007bff; font-weight: bold;}
+        .result-box { background: #f4f4f4; padding: 15px; border-left: 5px solid #28a745; margin-top: 20px;}
+        form div { margin-bottom: 15px;}
+        label { display: block; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px;}
+        button { background: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; width: 100%; font-size: 16px;}
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Length</a>
+        <a href="/weight">Weight</a>
+        <a href="/temperature">Temperature</a>
+    </nav>
+
+    <h1><%= title %></h1>
+
+    <form action="/convert" method="POST">
+        <!-- hidden input to pass the type baton back to server -->
+         <input type="hidden" name="type" value="<%= type %>">
+
+         <div>
+            <label for="value"> Value to Convert:</label>
+            <input type="number" step="any" name="value" id="value" required placeholder="Enter number..">
+         </div>
+
+         <div>
+            <label for="fromUnit">From:</label>
+            <select name="fromUnit" id="fromUnit">
+
+                <% if(type === "length") { %>
+                <option value="meter">Meter</option>
+                <option value="kilometer">Kilometer</option>
+                <option value="inch">Inch</option>
+                <option value="foot">Foot</option>
+                <option value="mile">Mile</option>
+                <% } else if (type === "weight") { %>
+                    <option value="kilogram">Kilogram</option>
+                    <option value="gram">Gram</option>
+                    <option value="pound">Pound</option>
+                    <option value="ounce">Ounce</option>
+                <% } else { %>
+                 <option value="celsius">Celsius</option>
+                 <option value="fahrenheit">Fahrenheit</option>
+                <% } %>
+                
+            </select>
+         </div>
+
+         <div>
+            <label for="toUnit">To:</label>
+            <select name="toUnit" id="toUnit">
+                <% if(type === "length") { %>
+                <option value="meter">Meter</option>
+                <option value="kilometer">Kilometer</option>
+                <option value="inch">Inch</option>
+                <option value="foot">Foot</option>
+                <% } else if (type === "weight") { %>
+                    <option value="kilogram">Kilogram</option>
+                    <option value="gram">Gram</option>
+                    <option value="pound">Pound</option>
+                <% } else { %>
+                 <option value="celsius">Celsius</option>
+                 <option value="fahrenheit">Fahrenheit</option>
+                <% } %>
+            </select>
+         </div>
+
+        <button type="submit">Convert</button> 
+    </form>
+
+    <!-- the ledger of facts: only show if result exists -->
+     <% if (result) { %>
+      <div class="result-box"
+       <strong>Result:</strong> <%= result %>
+        </div>
+     <% } %>
+    
+</body>
+</html>
